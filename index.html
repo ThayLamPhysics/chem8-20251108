@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Giảng: Acid - Hóa học 8 - Thầy Lâm</title>
+    
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Cấu hình Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Cấu hình MathJax với CHTML renderer -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']] // Định nghĩa kí tự cho công thức inline
+        },
+        chtml: { // Yêu cầu sử dụng CHTML
+          fontURL: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2'
+        },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    
+    <!-- Cấu hình màu sắc tùy chỉnh của Tailwind -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'nature-green': '#4A936C', // Xanh lá đậm tự nhiên
+              'nature-green-light': '#8BC34A', // Xanh lá cây non
+              'sunny-yellow': '#FFD54F', // Vàng nắng ấm
+              'sunny-yellow-dark': '#FFC107', // Vàng nắng đậm hơn
+            },
+            fontFamily: {
+              'sans': ['Inter', 'sans-serif'], // Sử dụng font Inter
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- CSS tùy chỉnh cho các hiệu ứng và giao diện -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Màu nền xám rất nhạt */
+        }
+
+        /* --- Trang Mở Đầu --- */
+        #splash-screen {
+            display: flex;
+            transition: opacity 0.5s ease-out;
+            background-color: #4A936C; /* Màu nền xanh lá */
+        }
+
+        /* Nút CTA chính (Bắt đầu học) */
+        #start-btn {
+            padding: 0.75rem 2rem; /* py-3 px-8 */
+            border-radius: 9999px; /* rounded-full */
+            font-weight: 600; /* font-semibold */
+            color: #333;
+            background-image: linear-gradient(to right, #FFD54F, #FFC107); /* Gradient vàng */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        #start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- Nội Dung Chính --- */
+        #main-content {
+            transition: opacity 0.5s ease-in;
+        }
+        
+        /* Nút điều hướng Tab */
+        .tab-button {
+            padding: 0.5rem 1rem; /* py-2 px-4 */
+            border-radius: 0.375rem; /* rounded-md */
+            font-weight: 500; /* font-medium */
+            color: #374151; /* text-gray-700 */
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        /* Nút phụ - hover */
+        .tab-button:hover {
+            background-color: #FFD54F; /* Màu vàng nắng khi hover */
+            color: #4A936C; /* Chữ màu xanh lá */
+        }
+        
+        /* Nút phụ - active (đang chọn) */
+        .tab-button.active {
+            background-color: #4A936C; /* Màu xanh lá */
+            color: white;
+            font-weight: 600; /* font-semibold */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Nội dung Tab */
+        .tab-content {
+            background-color: white;
+            border-radius: 0.5rem; /* rounded-lg */
+            padding: 1.5rem; /* p-6 */
+            margin-top: 1rem; /* mt-4 */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Iframe đáp ứng */
+        .responsive-iframe {
+            width: 100%;
+            height: 80vh; /* Cao 80% chiều cao màn hình */
+            border: none;
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        /* Animation cho nội dung tab */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Cải thiện hiển thị SVG */
+        .simulation-container {
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            background-color: #fdfdfd;
+            overflow: hidden;
+        }
+        
+        /* Tiêu đề phần */
+        .section-title {
+            color: #4A936C;
+            font-weight: 700;
+            font-size: 1.5rem; /* text-2xl */
+            border-bottom: 3px solid #FFD54F;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- ===== TRANG MỞ ĐẦU (SPLASH SCREEN) ===== -->
+    <div id="splash-screen" class="h-screen w-full flex flex-col items-center justify-center text-white p-4 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold text-sunny-yellow mb-4">Bài Giảng: Acid là gì?</h1>
+        <p class="text-xl md:text-2xl font-light mb-8">Môn Hóa Học Lớp 8 - Thầy Lâm</p>
+        <button id="start-btn">
+            Bắt đầu học
+        </button>
+    </div>
+
+    <!-- ===== NỘI DUNG CHÍNH (ẨN BAN ĐẦU) ===== -->
+    <main id="main-content" class="max-w-6xl mx-auto p-4 md:p-8 opacity-0 hidden">
+        
+        <!-- Header và Nút Menu Mobile -->
+        <div class="flex justify-between items-center mb-6">
+            <!-- Tiêu đề chính -->
+            <header class="text-left">
+                <h1 class="text-3xl md:text-4xl font-bold text-nature-green">Khám phá về Acid</h1>
+                <p class="text-lg text-gray-600">Bài giảng Hóa học 8 cùng Thầy Lâm</p>
+            </header>
+
+            <!-- Nút Hamburger (chỉ hiển thị trên mobile/tablet) -->
+            <button id="menu-toggle-btn" class="lg:hidden p-2 rounded-md text-nature-green hover:bg-sunny-yellow focus:outline-none focus:ring-2 focus:ring-nature-green">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- 
+          Điều hướng (Sidebar trên mobile, Nav ngang trên desktop)
+          Trạng thái mobile (mặc định):
+            - fixed, top-0, left-0, h-full, w-64, bg-white, shadow-xl, z-50
+            - p-6, flex, flex-col, space-y-4
+            - transition-transform, transform, -translate-x-full (ẩn bên trái)
+          Trạng thái desktop (lg:):
+            - relative, w-auto, h-auto, top-auto, left-auto, z-auto
+            - flex-row, flex-wrap, justify-center, space-y-0, gap-2, md:gap-4
+            - p-3, rounded-lg, shadow-md, mb-6
+            - transform-none
+        -->
+        <nav id="sidebar-nav" 
+             class="fixed top-0 left-0 h-full w-64 bg-white shadow-xl z-50 p-6 flex flex-col space-y-4
+                    transition-transform duration-300 ease-in-out transform -translate-x-full
+                    lg:relative lg:w-auto lg:h-auto lg:top-auto lg:left-auto lg:z-auto
+                    lg:flex-row lg:flex-wrap lg:justify-center lg:space-y-0 lg:gap-2 lg:md:gap-4
+                    lg:p-3 lg:rounded-lg lg:shadow-md lg:mb-6 lg:transform-none">
+            
+            <!-- Nút đóng (chỉ cho mobile) -->
+            <button id="menu-close-btn" class="lg:hidden p-2 absolute top-4 right-4 text-gray-600 hover:text-nature-green">
+                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Các nút tab (xếp dọc trên mobile, ngang trên desktop) -->
+            <button class="tab-button active w-full lg:w-auto text-left lg:text-center" data-tab="intro">Giới thiệu</button>
+            <button class="tab-button w-full lg:w-auto text-left lg:text-center" data-tab="1">1. Nhận biết Acid</button>
+            <button class="tab-button w-full lg:w-auto text-left lg:text-center" data-tab="2">2. Tác dụng với Kim loại</button>
+            <button class="tab-button w-full lg:w-auto text-left lg:text-center" data-tab="3">3. Phản ứng Trung hòa</button>
+            <button class="tab-button w-full lg:w-auto text-left lg:text-center" data-tab="test">Kiểm tra</button>
+        </nav>
+
+        <!-- Lớp phủ nền mờ (cho mobile) -->
+        <div id="overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"></div>
+
+        <!-- Khu vực nội dung Tab -->
+        <div id="tab-content-area" class="mt-6 lg:mt-0">
+            
+            <!-- Tab: Giới thiệu -->
+            <div id="tab-intro" class="tab-content space-y-4">
+                <h2 class="section-title">Lời chào từ Thầy Lâm</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Chào các em, thầy là Thầy Lâm đây! Hôm nay, chúng ta sẽ cùng nhau khám phá một chủ đề rất thú vị: <strong class="text-nature-green">Acid</strong>.
+                </p>
+                <p class="text-gray-700 leading-relaxed">
+                    Các em có biết không, acid cũng giống như một "nhân vật" có tính cách rất mạnh mẽ trong thế giới hóa học. Nó có thể làm đổi màu "tờ giấy ma thuật", có thể "chiến đấu" dũng cảm với kim loại, và cũng có thể "làm hòa" với một người bạn gọi là base (bazơ).
+                </p>
+                <p class="text-gray-700 leading-relaxed">
+                    Trong bài học này, thầy trò mình sẽ cùng nhau tìm hiểu "nhân vật" này là ai, có đặc điểm gì và "tính cách" (tính chất hóa học) của nó ra sao. Hãy chọn các tab bên trên để bắt đầu cuộc hành trình nhé!
+                </p>
+            </div>
+
+            <!-- Tab 1: Nhận biết Acid -->
+            <div id="tab-1" class="tab-content hidden space-y-4">
+                <h2 class="section-title">1. Nhận biết Acid - "Tờ giấy kỳ diệu"</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Ngày xửa ngày xưa, có một "tờ giấy kỳ diệu" tên là quỳ tím. Nó có khả năng đặc biệt: khi gặp một "người lạ" có tên là Acid, nó sẽ lập tức "xấu hổ" và hóa thành màu đỏ. Đó chính là cách đơn giản nhất để chúng ta nhận ra acid!
+                </p>
+                
+                <div>
+                    <h3 class="font-semibold text-lg text-nature-green mb-2">Tóm tắt kiến thức</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Định nghĩa:</strong> Phân tử acid gồm có một hay nhiều nguyên tử hydrogen (H) liên kết với gốc acid.</li>
+                        <li><strong>Công thức chung:</strong> $H_nA$ (với A là gốc acid).</li>
+                        <li><strong>Ví dụ:</strong> $HCl$ (Acid Clohydric), $H_2SO_4$ (Acid Sunfuric), $HNO_3$ (Acid Nitric).</li>
+                        <li><strong>Chất chỉ thị:</strong> Acid làm đổi màu quỳ tím thành <strong class="text-red-600">đỏ</strong>.</li>
+                    </ul>
+                </div>
+                
+                <h3 class="font-semibold text-lg text-nature-green mb-2 mt-4">Mô phỏng: Thử giấy quỳ tím</h3>
+                <div class="simulation-container w-full max-w-md mx-auto p-4 text-center">
+                    <a href="https://u.nobook.com/short-link/zifigcdx" target="_blank" rel="noopener noreferrer" class="tab-button bg-sunny-yellow inline-block">
+                        Mở mô phỏng tương tác
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tab 2: Tác dụng với Kim loại -->
+            <div id="tab-2" class="tab-content hidden space-y-4">
+                <h2 class="section-title">2. Tác dụng với Kim loại - "Hiệp sĩ giải cứu"</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Hãy tưởng tượng Acid là một "lâu đài" đang giữ nguyên tử Hydrogen (H). Khi "hiệp sĩ" Kim loại (như Kẽm - Zn, Sắt - Fe) xuất hiện, họ sẽ dũng cảm "chiến đấu" với acid, thay thế cho Hydrogen và "giải cứu" Hydrogen. Hydrogen được tự do, biến thành khí và bay lên!
+                </p>
+                
+                <div>
+                    <h3 class="font-semibold text-lg text-nature-green mb-2">Tóm tắt kiến thức</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Quy tắc:</strong> Acid (trừ $HNO_3$ đặc, $H_2SO_4$ đặc) tác dụng với nhiều kim loại (đứng trước H trong dãy hoạt động hóa học) tạo thành muối và giải phóng khí hydrogen ($H_2$).</li>
+                        <li><strong>Công thức chung:</strong> $Kim \ loại + Acid \rightarrow Muối + H_2 \uparrow$</li>
+                        <li><strong>Ví dụ:</strong> $Zn + 2HCl \rightarrow ZnCl_2 + H_2 \uparrow$</li>
+                        <li><strong>Lưu ý:</strong> Kim loại như $Cu$, $Ag$ (đồng, bạc) không phản ứng với $HCl$, $H_2SO_4$ loãng.</li>
+                    </ul>
+                </div>
+
+                <h3 class="font-semibold text-lg text-nature-green mb-2 mt-4">Mô phỏng: Kim loại và Acid</h3>
+                <div class="simulation-container w-full max-w-md mx-auto p-4 text-center">
+                    <a href="https://u.nobook.com/short-link/zifigcdx" target="_blank" rel="noopener noreferrer" class="tab-button bg-sunny-yellow inline-block">
+                        Mở mô phỏng tương tác
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tab 3: Phản ứng Trung hòa -->
+            <div id="tab-3" class="tab-content hidden space-y-4">
+                <h2 class="section-title">3. Tác dụng với Base & Basic Oxide - "Những người hòa giải"</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Trong thế giới hóa học, Acid có tính "nóng nảy" (tính acid) và Base (bazơ) có tính "trầm" (tính base). Khi hai "tính cách" trái ngược này gặp nhau, chúng sẽ "làm hòa" (trung hòa) lẫn nhau, tạo ra Muối (vị mặn) và Nước (hiền hòa). Đây gọi là phản ứng trung hòa, một phản ứng rất quan trọng!
+                </p>
+                
+                <div>
+                    <h3 class="font-semibold text-lg text-nature-green mb-2">Tóm tắt kiến thức</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Với Base (Phản ứng trung hòa):</strong> Acid tác dụng với base tạo thành muối và nước.</li>
+                        <li><strong>Ví dụ:</strong> $NaOH (base) + HCl (acid) \rightarrow NaCl (muối) + H_2O (nước)$</li>
+                        <li><strong>Với Basic Oxide (Oxit Bazơ):</strong> Acid tác dụng với oxit bazơ cũng tạo thành muối và nước.</li>
+                        <li><strong>Ví dụ:</strong> $CuO (oxit bazơ) + H_2SO_4 (acid) \rightarrow CuSO_4 (muối) + H_2O (nước)$</li>
+                    </ul>
+                </div>
+
+                <h3 class="font-semibold text-lg text-nature-green mb-2 mt-4">Mô phỏng: Phản ứng Trung hòa</h3>
+                <div class="simulation-container w-full max-w-md mx-auto p-4 text-center">
+                    <a href="https://u.nobook.com/short-link/zifigcdx" target="_blank" rel="noopener noreferrer" class="tab-button bg-sunny-yellow inline-block">
+                        Mở mô phỏng tương tác
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tab 4: Kiểm tra -->
+            <div id="tab-test" class="tab-content hidden">
+                <h2 class="section-title">Kiểm tra kiến thức</h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Tốt lắm! Bây giờ các em hãy vận dụng những gì vừa học từ câu chuyện của thầy để hoàn thành bài kiểm tra nhỏ dưới đây nhé. Chúc các em làm bài tốt!
+                </p>
+                <!-- Iframe nhúng link bài kiểm tra -->
+                <iframe 
+                    class="responsive-iframe"
+                    src="https://chem8-20251108.netlify.app/" 
+                    title="Bài kiểm tra Hóa học 8 - Acid">
+                    Đang tải bài kiểm tra...
+                </iframe>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- ===== JAVASCRIPT CHÍNH ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startBtn = document.getElementById('start-btn');
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContent = document.getElementById('main-content');
+            
+            // --- Xử lý Sidebar & Tab ---
+            const tabButtons = document.querySelectorAll('#sidebar-nav .tab-button'); // Nút tab bên trong sidebar
+            const tabContents = document.querySelectorAll('.tab-content');
+            const menuToggleBtn = document.getElementById('menu-toggle-btn');
+            const menuCloseBtn = document.getElementById('menu-close-btn');
+            const sidebarNav = document.getElementById('sidebar-nav');
+            const overlay = document.getElementById('overlay');
+            
+            // --- Xử lý Trang Mở Đầu ---
+            startBtn.addEventListener('click', () => {
+                // Làm mờ trang mở đầu
+                splashScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    // Ẩn hẳn trang mở đầu
+                    splashScreen.style.display = 'none';
+                    
+                    // Hiển thị nội dung chính
+                    mainContent.style.display = 'block';
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                    }, 50); // Một khoảng trễ nhỏ để transition chạy
+                    
+                }, 500); // Thời gian khớp với transition
+            });
+
+            // Hàm mở sidebar
+            function openSidebar() {
+                sidebarNav.classList.remove('-translate-x-full');
+                sidebarNav.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+            }
+
+            // Hàm đóng sidebar
+            function closeSidebar() {
+                sidebarNav.classList.remove('translate-x-0');
+                sidebarNav.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+
+            // Mở sidebar khi nhấn nút hamburger
+            menuToggleBtn.addEventListener('click', openSidebar);
+
+            // Đóng sidebar khi nhấn nút X
+            menuCloseBtn.addEventListener('click', closeSidebar);
+
+            // Đóng sidebar khi nhấn vào overlay
+            overlay.addEventListener('click', closeSidebar);
+            
+            // --- Xử lý Điều Hướng Tab ---
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.getAttribute('data-tab');
+                    
+                    // 1. Cập nhật trạng thái 'active' cho nút
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // 2. Ẩn tất cả nội dung tab
+                    tabContents.forEach(content => content.classList.add('hidden'));
+                    
+                    // 3. Hiển thị nội dung tab được chọn
+                    const activeContent = document.getElementById(`tab-${targetTab}`);
+                    if (activeContent) {
+                        activeContent.classList.remove('hidden');
+                    }
+                    
+                    // 4. Đóng sidebar (chỉ ảnh hưởng trên mobile)
+                    closeSidebar();
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
